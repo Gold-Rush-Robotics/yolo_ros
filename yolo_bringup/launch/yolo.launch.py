@@ -39,7 +39,7 @@ def generate_launch_description():
         model = LaunchConfiguration("model")
         model_cmd = DeclareLaunchArgument(
             "model",
-            default_value="yolov8m.pt",
+            default_value="/root/ros2_ws/src/IGVC_robot_2026/src/yolo_ros/best.pt",
             description="Model name or path",
         )
 
@@ -144,7 +144,7 @@ def generate_launch_description():
         input_image_topic = LaunchConfiguration("input_image_topic")
         input_image_topic_cmd = DeclareLaunchArgument(
             "input_image_topic",
-            default_value="/camera/rgb/image_raw",
+            default_value="/zed/zed_node/rgb/color/rect/image",
             description="Name of the input image topic",
         )
 
@@ -159,7 +159,7 @@ def generate_launch_description():
         input_depth_topic = LaunchConfiguration("input_depth_topic")
         input_depth_topic_cmd = DeclareLaunchArgument(
             "input_depth_topic",
-            default_value="/camera/depth/image_raw",
+            default_value="/zed/zed_node/depth/depth_registered",
             description="Name of the input depth topic",
         )
 
@@ -174,7 +174,7 @@ def generate_launch_description():
         input_depth_info_topic = LaunchConfiguration("input_depth_info_topic")
         input_depth_info_topic_cmd = DeclareLaunchArgument(
             "input_depth_info_topic",
-            default_value="/camera/depth/camera_info",
+            default_value="/zed/zed_node/depth/depth_registered/camera_info",
             description="Name of the input depth info topic",
         )
 

@@ -196,7 +196,7 @@ class TrackingNode(LifecycleNode):
             "bytetrack",
             "botsort",
         ], f"Only support 'bytetrack' and 'botsort' for now, but got '{cfg.tracker_type}'"
-        tracker = TRACKER_MAP[cfg.tracker_type](args=cfg, frame_rate=1)
+        tracker = TRACKER_MAP[cfg.tracker_type](args=cfg)
         return tracker
 
     def detections_cb(self, img_msg: Image, detections_msg: DetectionArray) -> None:
@@ -268,10 +268,14 @@ class TrackingNode(LifecycleNode):
 def main():
     rclpy.init()
     node = TrackingNode()
+
+    import threading
+    import time
+    spin_thread = threading.Thread(target=rclpy.spin, args=(node,), daemon=True)
+    spin_thread.start()
+
     node.trigger_configure()
+    time.sleep(1.0)           # ← wait for configure to complete
     node.trigger_activate()
 
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+    spin_thread.join()
